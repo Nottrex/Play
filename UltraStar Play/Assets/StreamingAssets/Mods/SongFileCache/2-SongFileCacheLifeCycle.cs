@@ -131,7 +131,30 @@ public class SongFileCacheLifeCycle : IOnLoadMod, IOnDisableMod
         try
         {
             string json = JsonConverter.ToJson(songsCache);
-            FileUtils.WriteAllText(cacheFilePath, json);
+
+            // Write to a unique temp file first, then swap it in.
+            // Concurrent saves (e.g. a scan task left over from a previous play session)
+            // must not truncate a file that another save is still writing.
+            string tempFilePath = $"{cacheFilePath}.{Guid.NewGuid():N}.tmp";
+            FileUtils.WriteAllText(tempFilePath, json);
+            try
+            {
+                if (System.IO.File.Exists(cacheFilePath))
+                {
+                    System.IO.File.Replace(tempFilePath, cacheFilePath, null);
+                }
+                else
+                {
+                    System.IO.File.Move(tempFilePath, cacheFilePath);
+                }
+            }
+            finally
+            {
+                if (System.IO.File.Exists(tempFilePath))
+                {
+                    System.IO.File.Delete(tempFilePath);
+                }
+            }
         }
         catch (Exception ex)
         {
