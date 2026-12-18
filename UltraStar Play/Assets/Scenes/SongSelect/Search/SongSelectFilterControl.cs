@@ -99,7 +99,8 @@ public class SongSelectFilterControl : INeedInjection, IInjectionFinishedListene
         {
             filterListContainer.Clear();
             songMetaManager.SongScanFinishedEventStream
-                .Subscribe(_ => UpdateFilterList());
+                .Subscribe(_ => UpdateFilterList())
+                .AddTo(gameObject);
         }
     }
 

@@ -39,7 +39,8 @@ public class SongSelectDifficultyAndScoreModeControl : INeedInjection, IInjectio
                 settings.PlayerProfiles
                     .Union(nonPersistentSettings.LobbyMemberPlayerProfiles)
                     .ForEach(it => it.Difficulty = newValue);
-            });
+            })
+            .AddTo(gameObject);
 
         nextDifficultyButton.RegisterCallbackButtonTriggered(_ => SetNextDifficulty());
         previousDifficultyButton.RegisterCallbackButtonTriggered(_ => SetPreviousDifficulty());

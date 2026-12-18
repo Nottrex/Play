@@ -14,6 +14,9 @@ using UnityEngine.UIElements;
 public class SongSearchControl : INeedInjection, IInjectionFinishedListener
 {
     [Inject]
+    private GameObject gameObject;
+
+    [Inject]
     private Settings settings;
 
     [Inject]
@@ -123,7 +126,9 @@ public class SongSearchControl : INeedInjection, IInjectionFinishedListener
         songSelectSceneInputControl.FuzzySearchText.Subscribe(newValue => searchTextFieldHint.SetVisibleByVisibility(newValue.IsNullOrEmpty()));
 
         searchExpressionIcon.HideByDisplay();
-        nonPersistentSettings.IsSearchExpressionsEnabled.Subscribe(newValue => searchExpressionIcon.SetVisibleByDisplay(newValue));
+        nonPersistentSettings.IsSearchExpressionsEnabled
+            .Subscribe(newValue => searchExpressionIcon.SetVisibleByDisplay(newValue))
+            .AddTo(gameObject);
         searchExpressionIconTooltipControl = new(searchExpressionIcon);
 
         // Apply last search expression if any
@@ -148,9 +153,11 @@ public class SongSearchControl : INeedInjection, IInjectionFinishedListener
 
         filterActiveIcon.HideByDisplay();
         nonPersistentSettings.PlaylistName
-            .Subscribe(_ => UpdateAnyFiltersActive());
+            .Subscribe(_ => UpdateAnyFiltersActive())
+            .AddTo(gameObject);
         playlistManager.PlaylistChangedEventStream
-            .Subscribe(_ => UpdateAnyFiltersActive());
+            .Subscribe(_ => UpdateAnyFiltersActive())
+            .AddTo(gameObject);
         songSelectFilterControl.FiltersChangedEventStream
             .Subscribe(_ => UpdateAnyFiltersActive());
         resetActiveFiltersButton.RegisterCallbackButtonTriggered(_ => ResetActiveFilters());

@@ -114,7 +114,8 @@ public class SongSelectSelectedSongDetailsControl : INeedInjection, IInjectionFi
             {
                 UpdateHighScores(songSelectSceneControl.SelectedSong);
                 UpdateSongRatingIcons(songSelectSceneControl.SelectedSong);
-            });
+            })
+            .AddTo(gameObject);
 
         // Smaller song index label if numbers get huge
         int songCount = songMetaManager.GetSongMetas().Count;

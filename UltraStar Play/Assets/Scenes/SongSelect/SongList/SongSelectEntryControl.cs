@@ -178,11 +178,14 @@ public class SongSelectEntryControl : INeedInjection, IInjectionFinishedListener
 
         InitSongMenu();
 
-        playlistManager.PlaylistChangedEventStream
-            .Subscribe(evt => UpdateIcons());
+        // A new SongSelectEntryControl is created whenever the ListView binds an item (e.g. when scrolling).
+        // Thus, subscriptions to long-living objects must be disposed together with this control.
+        // Otherwise, every control would stay in memory and be polled every frame forever.
+        disposables.Add(playlistManager.PlaylistChangedEventStream
+            .Subscribe(evt => UpdateIcons()));
 
-        settings.ObserveEveryValueChanged(it => it.Difficulty)
-            .Subscribe(_ => UpdateIcons());
+        disposables.Add(settings.ObserveEveryValueChanged(it => it.Difficulty)
+            .Subscribe(_ => UpdateIcons()));
 
         SongSelectEntryAsObservable.Subscribe(newValue => OnSongSelectEntryChanged(newValue));
     }

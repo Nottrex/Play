@@ -1,6 +1,7 @@
 ﻿using System;
 using UniInject;
 using UniRx;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 public class SongSelectModifiersControl : INeedInjection, IInjectionFinishedListener
@@ -25,6 +26,9 @@ public class SongSelectModifiersControl : INeedInjection, IInjectionFinishedList
 
     [Inject(UxmlName = R.UxmlNames.modifierDialogOverlay)]
     private VisualElement modifierDialogOverlay;
+
+    [Inject]
+    private GameObject gameObject;
 
     [Inject]
     private Settings settings;
@@ -67,7 +71,8 @@ public class SongSelectModifiersControl : INeedInjection, IInjectionFinishedList
         // Modifier active icon
         modifiersActiveIcon.HideByDisplay();
         nonPersistentSettings.ObserveEveryValueChanged(_ => AnyModifierOrCoopModeActive)
-            .Subscribe(_ => UpdateModifiersActiveIcon());
+            .Subscribe(_ => UpdateModifiersActiveIcon())
+            .AddTo(gameObject);
 
         // Delay initialization of modifier dialog control
         bool initializedModifierDialogControl = false;

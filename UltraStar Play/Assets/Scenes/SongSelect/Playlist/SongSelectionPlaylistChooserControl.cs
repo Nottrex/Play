@@ -54,7 +54,8 @@ public class SongSelectionPlaylistChooserControl : INeedInjection, IInjectionFin
                 {
                     playlistDropdownField.value = newPlaylistName;
                 }
-            });
+            })
+            .AddTo(gameObject);
 
         playlistManager.PlaylistChangedEventStream
             .Subscribe(_ => UpdateItems())

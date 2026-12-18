@@ -167,6 +167,7 @@ public class SongSelectPlayerListControl : MonoBehaviour, INeedInjection
 
         // Remove old entries
         playerList.Clear();
+        playerEntryControls.ForEach(control => control.Dispose());
         playerEntryControls.Clear();
 
         // Create new entries

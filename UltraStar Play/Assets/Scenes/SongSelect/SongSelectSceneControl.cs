@@ -222,10 +222,12 @@ public class SongSelectSceneControl : MonoBehaviour, INeedInjection, IBinder, II
             .AddTo(gameObject);
         songMetaManager.AddedSongMetaEventStream
             .Throttle(new TimeSpan(0, 0, 0, 0, 1000))
-            .Subscribe(_ => UpdateAvailableSongsAndUi(songMetaManager.IsSongScanFinished));
+            .Subscribe(_ => UpdateAvailableSongsAndUi(songMetaManager.IsSongScanFinished))
+            .AddTo(gameObject);
         songMetaManager.RemovedSongMetaEventStream
             .Throttle(new TimeSpan(0, 0, 0, 0, 1000))
-            .Subscribe(_ => UpdateAvailableSongsAndUi(songMetaManager.IsSongScanFinished));
+            .Subscribe(_ => UpdateAvailableSongsAndUi(songMetaManager.IsSongScanFinished))
+            .AddTo(gameObject);
         UpdateSongScanLabels(songMetaManager.IsSongScanFinished);
 
         InitSongMetas();
@@ -279,7 +281,8 @@ public class SongSelectSceneControl : MonoBehaviour, INeedInjection, IBinder, II
                 {
                     UpdateFilteredSongs();
                 }
-            });
+            })
+            .AddTo(gameObject);
 
         playlistManager.PlaylistChangedEventStream.Subscribe(playlistChangeEvent =>
         {
@@ -287,7 +290,8 @@ public class SongSelectSceneControl : MonoBehaviour, INeedInjection, IBinder, II
             {
                 UpdateFilteredSongs();
             }
-        });
+        })
+        .AddTo(gameObject);
 
         InitSongRoulette();
 

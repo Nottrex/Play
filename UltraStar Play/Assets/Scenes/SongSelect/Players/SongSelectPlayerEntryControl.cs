@@ -141,6 +141,8 @@ public class SongSelectPlayerEntryControl : INeedInjection, IInjectionFinishedLi
 
     private int lastUpdateAllMicPitchTrackersFrameCount;
 
+    private IDisposable micTestActiveSubscription;
+
     public bool CanSelectMic => PlayerProfile is not LobbyMemberPlayerProfile lobbyMemberPlayerProfile
                                 || lobbyMemberPlayerProfile.IsLocal;
 
@@ -184,7 +186,7 @@ public class SongSelectPlayerEntryControl : INeedInjection, IInjectionFinishedLi
             }
         });
 
-        nonPersistentSettings.MicTestActive.Subscribe(_ => UpdateAllMicPitchTrackers());
+        micTestActiveSubscription = nonPersistentSettings.MicTestActive.Subscribe(_ => UpdateAllMicPitchTrackers());
     }
 
     private void UpdateBackgroundImageTintColor()
@@ -477,6 +479,8 @@ public class SongSelectPlayerEntryControl : INeedInjection, IInjectionFinishedLi
 
     public void Dispose()
     {
+        micTestActiveSubscription?.Dispose();
+        micTestActiveSubscription = null;
         GameObject.Destroy(micPitchTracker);
         micProgressBarRecordingControl.Dispose();
         focusableNavigator.RemoveCustomNavigationTarget(micButton, Vector2.left, true);
